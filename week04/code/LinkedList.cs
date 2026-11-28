@@ -32,9 +32,19 @@ public class LinkedList : IEnumerable<int>
     /// </summary>
     public void InsertTail(int value)
     {
-        // TODO Problem 1
+        Node newNode = new(value);      // cria o vagão novo
+        if (_tail is null)              // lista vazia?
+        {
+            _head = newNode;            // o novo é o primeiro
+            _tail = newNode;            // e também o último
+        }
+        else
+        {
+            newNode.Prev = _tail;       // o novo dá a mão para o último
+            _tail.Next = newNode;       // o último dá a mão para o novo
+            _tail = newNode;            // o novo vira o tail
+        }
     }
-
 
     /// <summary>
     /// Remove the first node (i.e. the head) of the linked list.
@@ -64,7 +74,16 @@ public class LinkedList : IEnumerable<int>
     /// </summary>
     public void RemoveTail()
     {
-        // TODO Problem 2
+        if (_head == _tail)
+        {
+            _head = null;
+            _tail = null;
+        }
+        else if (_tail is not null)
+        {
+            _tail.Prev!.Next = null;
+            _tail = _tail.Prev;
+        }
     }
 
     /// <summary>
@@ -108,7 +127,28 @@ public class LinkedList : IEnumerable<int>
     /// </summary>
     public void Remove(int value)
     {
-        // TODO Problem 3
+        Node? curr = _head;                 // começa no primeiro vagão
+        while (curr is not null)            // percorre até o fim da lista
+        {
+            if (curr.Data == value)         // achou o vagão com o valor?
+            {
+                if (curr == _head)          // é o primeiro?
+                {
+                    RemoveHead();
+                }
+                else if (curr == _tail)     // é o último?
+                {
+                    RemoveTail();
+                }
+                else                        // está no meio
+                {
+                    curr.Prev!.Next = curr.Next;  // o de trás dá a mão pro da frente
+                    curr.Next!.Prev = curr.Prev;  // o da frente dá a mão pro de trás
+                }
+                return;                     // remove só o primeiro que encontrar
+            }
+            curr = curr.Next;               // anda para o próximo vagão
+        }
     }
 
     /// <summary>
@@ -116,7 +156,15 @@ public class LinkedList : IEnumerable<int>
     /// </summary>
     public void Replace(int oldValue, int newValue)
     {
-        // TODO Problem 4
+        Node? curr = _head;                 // começa no primeiro vagão
+        while (curr is not null)            // passa por todos os vagões
+        {
+            if (curr.Data == oldValue)      // achou o valor antigo?
+            {
+                curr.Data = newValue;       // troca pelo novo (não para: troca todos)
+            }
+            curr = curr.Next;               // anda para o próximo vagão
+        }
     }
 
     /// <summary>
@@ -146,8 +194,12 @@ public class LinkedList : IEnumerable<int>
     /// </summary>
     public IEnumerable Reverse()
     {
-        // TODO Problem 5
-        yield return 0; // replace this line with the correct yield return statement(s)
+        var curr = _tail;                   // começa no último vagão
+        while (curr is not null)
+        {
+            yield return curr.Data;         // entrega o valor
+            curr = curr.Prev;               // anda para trás
+        }
     }
 
     public override string ToString()
