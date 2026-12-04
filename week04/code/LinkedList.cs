@@ -30,9 +30,22 @@ public class LinkedList : IEnumerable<int>
     /// <summary>
     /// Insert a new node at the back (i.e. the tail) of the linked list.
     /// </summary>
+
     public void InsertTail(int value)
     {
-        // TODO Problem 1
+        Node newNode = new(value);      // cria o vagão novo
+        if (_tail is null)              // lista vazia?
+        {
+            _head = newNode;            // o novo é o primeiro
+            _tail = newNode;            // e também o último
+        }
+        else
+        {
+            newNode.Prev = _tail;       // o novo dá a mão para o último
+            _tail.Next = newNode;       // o último dá a mão para o novo
+            _tail = newNode;            // o novo vira o tail
+        }
+
     }
 
 
@@ -168,8 +181,10 @@ public class LinkedList : IEnumerable<int>
     }
 }
 
-public static class IntArrayExtensionMethods {
-    public static string AsString(this IEnumerable array) {
+public static class IntArrayExtensionMethods
+{
+    public static string AsString(this IEnumerable array)
+    {
         return "<IEnumerable>{" + string.Join(", ", array.Cast<int>()) + "}";
     }
 }
